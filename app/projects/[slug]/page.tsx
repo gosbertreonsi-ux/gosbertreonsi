@@ -5,6 +5,11 @@ import { MediaScene } from "@/components/MediaScene";
 import { findProject, getNextProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
 
+function safeExternalUrl(value?: string) {
+  if (!value) return undefined;
+  try { const url = new URL(value); return url.protocol === "https:" && !url.username && !url.password ? url.href : undefined; } catch { return undefined; }
+}
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -25,6 +30,8 @@ export default async function ProjectPage({ params }: Props) {
   const project = findProject(slug);
   if (!project) notFound();
   const next = getNextProject(slug);
+  const demoUrl = safeExternalUrl(project.demoUrl);
+  const sourceUrl = safeExternalUrl(project.href);
   const index = projects.findIndex((item) => item.slug === slug) + 1;
 
   return (
@@ -44,15 +51,15 @@ export default async function ProjectPage({ params }: Props) {
             <p>{project.status}</p>
           </div>
           <div className="project-actions">
-            {project.demoUrl ? (
-              <a className="outlined-button" href={project.demoUrl} target="_blank" rel="noopener noreferrer">Open live demo ↗</a>
+            {demoUrl ? (
+              <a className="outlined-button" href={demoUrl} target="_blank" rel="noopener noreferrer">Open live demo ↗</a>
             ) : (
               <span className="project-availability">Live demo not publicly verified yet</span>
             )}
-            {project.href ? (
-              <a className="outlined-button" href={project.href} target="_blank" rel="noopener noreferrer">{project.linkLabel || "View public code"} ↗</a>
+            {sourceUrl ? (
+              <a className="outlined-button" href={sourceUrl} target="_blank" rel="noopener noreferrer">{project.linkLabel || "View public code"} ↗</a>
             ) : (
-              <span className="project-availability">Source repository is private</span>
+              <span className="project-availability">Public source link unavailable</span>
             )}
           </div>
         </div>
