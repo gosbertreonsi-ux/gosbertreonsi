@@ -35,3 +35,40 @@ Place real authorized images in `public/projects/`, then set `media` on the rele
 ## Security
 
 Do not commit `.env` files, API keys, database URLs or customer data. Keep private project repositories private. A successful site build does not establish that third-party demos are operational.
+
+
+## Architecture and flow
+
+```mermaid
+flowchart LR
+N0["Project data"] --> N1["Next.js App Router"] --> N2["Static export"] --> N3["Browser"]
+```
+
+## Actual project structure
+
+```text
+gosbertreonsi/
+.github/
+app/{about/,projects/,globals.css,layout.tsx,not-found.tsx,page.tsx}
+components/{CopyEmail.tsx,KineticPreview.tsx,MediaScene.tsx,SiteHeader.tsx,WorkIndex.tsx}
+data/{projects.ts,site.ts}
+hooks/useInterfaceSound.ts
+next-env.d.ts
+next.config.ts
+package.json
+tsconfig.json
+.gitignore
+README.md
+```
+
+Braces group actual siblings; nested directories not expanded.
+
+## Engineering review
+
+Next.js React TypeScript GSAP; architecture based on existing documentation and inspected paths. No root lockfile in listing. Verify case study links, reduced motion, accessibility, static export base paths and genuine project media.
+
+## Local review and release checks
+
+Follow the existing Node.js setup and typecheck/build commands above.
+
+Verify responsive layout, keyboard navigation, links and assets. Capture genuine screenshots where applicable. No verified public website deployment URL in this audit. Source review only; no runtime tests or application changes performed.
